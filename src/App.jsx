@@ -7,28 +7,51 @@ import Process from './components/Process';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Calculator from './components/Calculator';
+import ContactPage from './components/ContactPage';
 
 function App() {
-  const [activeView, setActiveView] = useState('home');
+  const [activeView, setActiveView] = useState('home'); // 'home' | 'calculator' | 'contact'
 
-  const showCalculator = () => setActiveView('calculator');
-  const showHome = () => setActiveView('home');
+  const handleCalculatorClick = () => {
+    setActiveView('calculator');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleContactClick = () => {
+    setActiveView('contact');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleHomeClick = () => {
+    setActiveView('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
-    <div className="min-h-screen bg-white">
-      <Header onCalculatorClick={showCalculator} onHomeClick={showHome} />
+    <div className="App">
+      <Header 
+        onCalculatorClick={handleCalculatorClick}
+        onContactClick={handleContactClick}
+        onHomeClick={handleHomeClick}
+      />
       
-      {activeView === 'home' ? (
+      {activeView === 'home' && (
         <>
-          <Hero onCalculatorClick={showCalculator} />
+          <Hero onCalculatorClick={handleCalculatorClick} />
           <Features />
           <Services />
           <Process />
-          <Contact />
+          <Contact onContactClick={handleContactClick} />
           <Footer />
         </>
-      ) : (
-        <Calculator onBackClick={showHome} />
+      )}
+      
+      {activeView === 'calculator' && (
+        <Calculator onBackClick={handleHomeClick} />
+      )}
+
+      {activeView === 'contact' && (
+        <ContactPage onBackClick={handleHomeClick} />
       )}
     </div>
   );
