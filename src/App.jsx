@@ -80,7 +80,10 @@ function App() {
       )}
 
       {activeView === 'glossary' && (
-        <MortgageGlossary onBackClick={handleBackToHome} />
+        <MortgageGlossary 
+        onBackClick={handleBackToHome}
+        onContactClick={() => handleNavigate('contact')}
+        />
       )}
 
       {activeView === 'faq' && (

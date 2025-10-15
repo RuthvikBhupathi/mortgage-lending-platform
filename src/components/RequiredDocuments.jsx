@@ -238,7 +238,7 @@ export default function RequiredDocuments({ onBackClick }) {
               Print This Page
             </button>
             <button
-              onClick={() => window.open('https://forms.google.com/your-form', '_blank')}
+              onClick={() => window.open(SITE.applyUrl, '_blank')}
               className="bg-white text-blue-600 border-2 border-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
             >
               Start Application

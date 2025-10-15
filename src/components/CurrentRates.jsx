@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { TrendingDown, TrendingUp, Calendar, AlertCircle } from 'lucide-react';
 import { useMortgageRate } from '../hooks/useMortgageRate';
 import { formatPercent } from '../utils/formatters';
+import SITE from '../config/siteConfig';
 
 export default function CurrentRates({ onBackClick, onCalculatorClick }) {
   const { rate, loading, error, lastUpdated } = useMortgageRate('fred', 60);
@@ -281,7 +282,7 @@ export default function CurrentRates({ onBackClick, onCalculatorClick }) {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
-              onClick={() => window.open('https://forms.google.com/your-form', '_blank')}
+              onClick={() => window.open(SITE.applyUrl, '_blank')}
               className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
             >
               Get Your Rate Quote

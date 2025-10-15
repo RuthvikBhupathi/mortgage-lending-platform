@@ -43,6 +43,7 @@ export const SITE = {
   // ==========================================
   formUrl: import.meta.env.VITE_GOOGLE_FORM_URL || 'https://forms.google.com/your-form',
   googleMapsApiKey: import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '', // Add to .env
+  applyUrl: 'https://ensurehomeloans.my1003app.com/2740217/register',
   
   // Google Form Entry IDs (Update these with your actual form entry IDs)
   formEntryIds: {

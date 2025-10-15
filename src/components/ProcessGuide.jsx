@@ -1,4 +1,5 @@
 import { CheckCircle, FileText, Search, DollarSign, Home, Key } from 'lucide-react';
+import SITE from '../config/siteConfig';
 
 export default function ProcessGuide({ onBackClick }) {
   const steps = [
@@ -184,7 +185,7 @@ export default function ProcessGuide({ onBackClick }) {
             Our experienced loan officers are here to guide you through every step of the process.
           </p>
           <button
-            onClick={() => window.open('https://forms.google.com/your-form', '_blank')}
+            onClick={() => window.open(SITE.applyUrl, '_blank')}
             className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors text-lg shadow-lg"
           >
             Start Your Application

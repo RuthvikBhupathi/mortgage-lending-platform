@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { ChevronDown, HelpCircle, Search } from 'lucide-react';
+import SITE from '../config/siteConfig';
 
 export default function FAQ({ onBackClick, onCalculatorClick }) {
   const [searchTerm, setSearchTerm] = useState('');
@@ -331,7 +332,7 @@ export default function FAQ({ onBackClick, onCalculatorClick }) {
             Get pre-approved in as little as 24 hours and start shopping for your dream home with confidence.
           </p>
           <button
-            onClick={() => window.open('https://forms.google.com/your-form', '_blank')}
+            onClick={() => window.open(SITE.applyUrl, '_blank')}
             className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors text-lg shadow-lg"
           >
             Get Pre-Approved Now

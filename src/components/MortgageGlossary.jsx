@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Search, BookOpen } from 'lucide-react';
+import SITE from '../config/siteConfig';
 
-export default function MortgageGlossary({ onBackClick }) {
+export default function MortgageGlossary({ onBackClick, onContactClick  }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedLetter, setSelectedLetter] = useState('All');
 
@@ -272,7 +273,7 @@ export default function MortgageGlossary({ onBackClick }) {
             Our mortgage experts are here to help explain any terms and guide you through the process.
           </p>
           <button
-            onClick={() => window.open('https://forms.google.com/your-form', '_blank')}
+            onClick={onContactClick}
             className="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-blue-50 transition-colors"
           >
             Contact an Expert

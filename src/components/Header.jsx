@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X, ChevronDown } from 'lucide-react';
+import SITE from '../config/siteConfig';
 
 export default function Header({ onCalculatorClick, onHomeClick, onNavigate, activeView }) {
   const [isOpen, setIsOpen] = useState(false);
@@ -108,7 +109,7 @@ export default function Header({ onCalculatorClick, onHomeClick, onNavigate, act
             </button>
 
             <button
-              onClick={() => window.open(import.meta.env.VITE_GOOGLE_FORM_URL || 'https://forms.google.com/your-form', '_blank')}
+              onClick={() => window.open(SITE.applyUrl, '_blank')}
               className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium"
             >
               Apply Now

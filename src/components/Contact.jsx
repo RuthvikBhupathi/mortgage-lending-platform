@@ -11,7 +11,7 @@ export default function Contact({ onContactClick }) {
           {SITE.cta.contact.subheadline}
         </p>
         <button 
-          onClick={onContactClick}
+          onClick={() => window.open(SITE.applyUrl, '_blank')}
           className="bg-white text-blue-600 px-8 py-4 rounded-lg text-lg font-semibold hover:bg-blue-50 transition-colors inline-block"
         >
           {SITE.cta.contact.buttonText}
