@@ -7,51 +7,87 @@ import Process from './components/Process';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Calculator from './components/Calculator';
-import ContactPage from './components/ContactPage';
+import ContactPage from './components/ContactPage'; // Your existing contact page
+import ProcessGuide from './components/ProcessGuide';
+import RequiredDocuments from './components/RequiredDocuments';
+import CurrentRates from './components/CurrentRates';
+import MortgageGlossary from './components/MortgageGlossary';
+import FAQ from './components/FAQ';
 
 function App() {
-  const [activeView, setActiveView] = useState('home'); // 'home' | 'calculator' | 'contact'
+  const [activeView, setActiveView] = useState('home');
 
-  const handleCalculatorClick = () => {
-    setActiveView('calculator');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleNavigate = (view) => {
+    setActiveView(view);
+    window.scrollTo(0, 0);
   };
 
-  const handleContactClick = () => {
-    setActiveView('contact');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const handleHomeClick = () => {
+  const handleBackToHome = () => {
     setActiveView('home');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
+  };
+
+  const handleCalculatorOpen = () => {
+    setActiveView('calculator');
+    window.scrollTo(0, 0);
   };
 
   return (
-    <div className="App">
+    <div className="min-h-screen bg-gray-50">
       <Header 
-        onCalculatorClick={handleCalculatorClick}
-        onContactClick={handleContactClick}
-        onHomeClick={handleHomeClick}
+        onCalculatorClick={handleCalculatorOpen}
+        onHomeClick={handleBackToHome}
+        onNavigate={handleNavigate}
+        activeView={activeView}
       />
       
+      {/* HOME VIEW - Original homepage sections */}
       {activeView === 'home' && (
         <>
-          <Hero onCalculatorClick={handleCalculatorClick} />
+          <Hero onCalculatorClick={handleCalculatorOpen} />
           <Features />
           <Services />
           <Process />
-          <Contact onContactClick={handleContactClick} />
+          <Contact />
           <Footer />
         </>
       )}
-      
+
+      {/* CALCULATOR VIEW */}
       {activeView === 'calculator' && (
-        <Calculator onBackClick={handleHomeClick} />
+        <Calculator onBackClick={handleBackToHome} />
       )}
 
+      {/* CONTACT PAGE - Your custom contact page */}
       {activeView === 'contact' && (
-        <ContactPage onBackClick={handleHomeClick} />
+        <ContactPage onBackClick={handleBackToHome} />
+      )}
+
+      {/* RESOURCE PAGES */}
+      {activeView === 'process-guide' && (
+        <ProcessGuide onBackClick={handleBackToHome} />
+      )}
+
+      {activeView === 'documents' && (
+        <RequiredDocuments onBackClick={handleBackToHome} />
+      )}
+
+      {activeView === 'current-rates' && (
+        <CurrentRates 
+          onBackClick={handleBackToHome}
+          onCalculatorClick={handleCalculatorOpen}
+        />
+      )}
+
+      {activeView === 'glossary' && (
+        <MortgageGlossary onBackClick={handleBackToHome} />
+      )}
+
+      {activeView === 'faq' && (
+        <FAQ 
+          onBackClick={handleBackToHome}
+          onCalculatorClick={handleCalculatorOpen}
+        />
       )}
     </div>
   );

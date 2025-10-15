@@ -1,4 +1,4 @@
-export const getDemoRate = async () => {
+export const fetchDemoRate = async () => {
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve({

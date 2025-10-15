@@ -1,19 +1,20 @@
-import { getFREDRate } from './providers/fredRateProvider.js';
-import { getDemoRate } from './providers/demoRateProvider.js';
+// src/services/mortgageApi.js
+import { fetchFredRate } from './providers/fredRateProvider';
+import { fetchDemoRate } from './providers/demoRateProvider';
 
-export const getMortgageRate = async (provider = 'fred') => {
-  const apiKey = import.meta.env.VITE_FRED_API_KEY;
-  const seriesId = import.meta.env.VITE_FRED_SERIES_ID || 'MORTGAGE30US';
+const RATE_PROVIDER = import.meta.env.VITE_RATE_PROVIDER || 'fred';
 
+export async function getMortgageRate() {
   try {
-    if (provider === 'fred' && apiKey && apiKey !== 'your_fred_key_here') {
-      return await getFREDRate(apiKey, seriesId);
+    if (RATE_PROVIDER === 'fred') {
+      console.log('Using FRED rate provider...');
+      return await fetchFredRate();  // Changed from getFREDRate()
     } else {
-      console.log('Using demo rate (FRED key not configured)');
-      return await getDemoRate();
+      console.log('Using demo rate provider...');
+      return await fetchDemoRate();
     }
   } catch (error) {
-    console.warn('Provider failed, falling back to demo rate');
-    return await getDemoRate();
+    console.error('Provider failed, falling back to demo rate');
+    return await fetchDemoRate();
   }
-};
+}
