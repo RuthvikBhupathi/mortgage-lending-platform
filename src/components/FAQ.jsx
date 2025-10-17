@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChevronDown, HelpCircle, Search } from 'lucide-react';
 import SITE from '../config/siteConfig';
 
-export default function FAQ({ onBackClick, onCalculatorClick }) {
+export default function FAQ({ onBackClick, onCalculatorClick, onContactClick }) {
   const [searchTerm, setSearchTerm] = useState('');
   const [openCategory, setOpenCategory] = useState('Getting Started');
   const [openQuestion, setOpenQuestion] = useState(null);
@@ -317,7 +317,7 @@ export default function FAQ({ onBackClick, onCalculatorClick }) {
               Our mortgage experts are here to help answer any questions you may have.
             </p>
             <button
-              onClick={() => window.open('https://forms.google.com/your-form', '_blank')}
+              onClick={onContactClick}
               className="bg-green-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-green-700 transition-colors"
             >
               Contact Us

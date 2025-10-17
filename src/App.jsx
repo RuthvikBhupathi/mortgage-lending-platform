@@ -90,6 +90,7 @@ function App() {
         <FAQ 
           onBackClick={handleBackToHome}
           onCalculatorClick={handleCalculatorOpen}
+          onContactClick={() => handleNavigate('contact')}
         />
       )}
     </div>
