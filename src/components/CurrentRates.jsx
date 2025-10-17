@@ -3,6 +3,7 @@ import { TrendingDown, TrendingUp, Calendar, AlertCircle } from 'lucide-react';
 import { useMortgageRate } from '../hooks/useMortgageRate';
 import { formatPercent } from '../utils/formatters';
 import SITE from '../config/siteConfig';
+import RateHistoryChart from '../components/RateHistoryChart';
 
 export default function CurrentRates({ onBackClick, onCalculatorClick }) {
   const { rate, loading, error, lastUpdated } = useMortgageRate('fred', 60);
@@ -200,6 +201,11 @@ export default function CurrentRates({ onBackClick, onCalculatorClick }) {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Historical Rates Chart */}
+        <div className="mb-16">
+          <RateHistoryChart />
         </div>
 
         {/* Factors Affecting Rates */}
