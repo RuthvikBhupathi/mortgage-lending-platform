@@ -29,7 +29,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-gray-800 pt-8 text-center text-gray-400 text-sm">
-          <p>&copy; 2024 {SITE.name}. All rights reserved.</p>
+          <p>&copy; 2025 {SITE.name}. All rights reserved.</p>
           <p className="mt-2 text-xs">{SITE.disclaimers.calculator}</p>
         </div>
       </div>

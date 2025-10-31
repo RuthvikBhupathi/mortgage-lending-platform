@@ -19,7 +19,7 @@ export const SITE = {
   // ==========================================
   // CONTACT INFORMATION
   // ==========================================
-  phone: '(717) 455-0952',
+  phone: '(223) 339-0045',
   email: 'sridhar@ensurehomeloans.com',
   location: 'Celina, Texas',
   address: {
@@ -265,7 +265,7 @@ export const SITE = {
       name: 'John Smith',
       location: 'Sacramento, CA',
       rating: 5,
-      text: 'The team at Bright Right Mortgages made buying my first home incredibly easy. They explained everything clearly and got me a great rate!',
+      text: 'The team at Bright Rate Mortgages made buying my first home incredibly easy. They explained everything clearly and got me a great rate!',
       date: '2024-09-15'
     },
     {
