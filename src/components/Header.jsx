@@ -36,16 +36,59 @@ export default function Header({ onCalculatorClick, onHomeClick, onNavigate, act
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled ? 'bg-white shadow-md' : 'bg-white'
+      isScrolled ? 'bg-white shadow-md' : 'bg-white shadow-sm'
     }`}>
+      {/* Top Bar - Compliance Section with Ensure Home Loans Logo */}
+      <div className="bg-gradient-to-r from-blue-50 to-blue-600 text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+            {/* Ensure Home Loans Logo + NMLS - LEFT */}
+            <div className="flex items-center gap-3">
+              <div className="bg-white px-3 py-1.5 rounded flex items-center gap-2">
+                <img 
+                  src="images/ensure_home_loan_logo.png" 
+                  alt="Ensure Home Loans" 
+                  className="h-10 w-auto"
+                />
+                <div className="text-xs font-semibold text-gray-700 border-l-2 border-orange-500 pl-2">
+                  NMLS #1666674
+                </div>
+              </div>
+            </div>
+
+            {/* Loan Officer Info - RIGHT */}
+            <div className="flex items-center gap-4 text-sm">
+              <div className="hidden md:block text-right">
+                <div className="font-bold">{SITE.name}</div>
+                <div className="text-xs opacity-90">{SITE.designation} | NMLS #{SITE.disclaimers.nmls.replace('NMLS #', '')}</div>
+              </div>
+              <div className="flex items-center gap-3">
+                <a 
+                  href={`tel:${SITE.phone}`}
+                  className="hover:opacity-80 transition font-semibold"
+                >
+                  📞 {SITE.phone}
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Main Navigation Bar */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center py-4">
-          {/* Logo */}
+          {/* Brand Name - Mobile Visible */}
           <div 
             onClick={() => handleNavigation('home')}
-            className="text-2xl font-bold text-blue-600 cursor-pointer hover:text-blue-700 transition-colors"
+            className="cursor-pointer hover:opacity-80 transition-opacity"
           >
-            Bright Rate Mortgages
+            <div className="text-xl md:text-2xl font-bold text-blue-600">
+              Bright Rate Mortgages
+            </div>
+            <div className="text-xs text-gray-600 md:hidden">
+              {SITE.name} | {SITE.designation}
+            </div>
           </div>
 
           {/* Desktop Navigation */}
@@ -110,7 +153,7 @@ export default function Header({ onCalculatorClick, onHomeClick, onNavigate, act
 
             <button
               onClick={() => window.open(SITE.applyUrl, '_blank')}
-              className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium"
+              className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-2 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all font-medium shadow-md"
             >
               Apply Now
             </button>
@@ -184,8 +227,8 @@ export default function Header({ onCalculatorClick, onHomeClick, onNavigate, act
               </button>
 
               <button
-                onClick={() => window.open('https://forms.google.com/your-form', '_blank')}
-                className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium text-center"
+                onClick={() => window.open(SITE.applyUrl, '_blank')}
+                className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-2 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all font-medium text-center shadow-md"
               >
                 Apply Now
               </button>

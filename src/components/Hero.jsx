@@ -5,7 +5,8 @@ export default function Hero({ onCalculatorClick }) {
   return (
     <section className="pt-32 pb-20 bg-gradient-to-br from-blue-50 to-indigo-100">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+        <div className="grid md:grid-cols-2 gap-12 items-center pt-10">
+          {/* Left Side - Text Content */}
           <div className="space-y-6">
             <h1 className="text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
               Mortgages Made <span className="text-blue-600">Fast & Easy</span>
@@ -31,8 +32,32 @@ export default function Hero({ onCalculatorClick }) {
               </a>
             </div>
           </div>
-          <div className="hidden md:flex bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl h-96 items-center justify-center text-white text-center p-8">
-            <div className="text-lg font-semibold">{SITE.tagline}</div>
+
+          {/* Right Side - Hero Image Container with Background */}
+          <div className="hidden md:flex rounded-2xl h-96 items-center justify-center text-white text-center p-8 relative overflow-hidden shadow-2xl">
+            {/* Background House Image */}
+            <div 
+              className="absolute inset-0 z-0"
+              style={{
+                backgroundImage: 'url(/images/home_background.png)',
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                filter: 'brightness(0.8)' // Slight darkening for better text visibility
+              }}
+            />
+            
+            {/* Blue Gradient Overlay - Adjust opacity here */}
+      
+            
+            {/* Text Content - Above everything */}
+            <div className="relative z-20 space-y-4">
+              <h2 className="text-4xl md:text-5xl font-bold drop-shadow-lg">
+                {SITE.tagline}
+              </h2>
+              <p className="text-lg font-medium opacity-90">
+                Your dream home is just a call away
+              </p>
+            </div>
           </div>
         </div>
       </div>
