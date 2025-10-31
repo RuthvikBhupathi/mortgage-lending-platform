@@ -188,7 +188,7 @@ export default function ContactPage({ onBackClick }) {
                     <h3 className="text-lg font-semibold text-gray-900 mb-2">License Information</h3>
                     <p className="text-gray-600">
                       {SITE.disclaimers.nmls}<br />
-                      {SITE.disclaimers.equalHousing}<br />
+                      {SITE.disclaimers.ensureHomeLoans}<br />
                       {SITE.disclaimers.license}
                     </p>
                   </div>

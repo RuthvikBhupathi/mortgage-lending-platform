@@ -10,21 +10,23 @@ export const SITE = {
   // ==========================================
   // BRANDING
   // ==========================================
-  name: 'LendPro',
+  name: 'Sridhar Anchoori',
   tagline: 'Mortgages Made Fast & Easy',
   description: 'Fast approvals, low rates, no-hassle quotes.',
+  designation: 'Sr. Loan Officer',
+  poweredBy: 'Ensure Home Loans',
   
   // ==========================================
   // CONTACT INFORMATION
   // ==========================================
-  phone: '(555) 123-4567',
-  email: 'info@lendpro.com',
-  location: 'Sacramento, California',
+  phone: '(717) 455-0952',
+  email: 'sridhar@ensurehomeloans.com',
+  location: 'Celina, Texas',
   address: {
-    street: '123 Main Street',
-    city: 'Sacramento',
-    state: 'California',
-    zip: '95814',
+    street: '2636 Precocious Ct',
+    city: 'Celina',
+    state: 'Texas',
+    zip: '75009',
     country: 'USA'
   },
   
@@ -36,6 +38,7 @@ export const SITE = {
     twitter: 'https://twitter.com/yourcompany',
     linkedin: 'https://linkedin.com/company/yourcompany',
     instagram: 'https://instagram.com/yourcompany',
+    whatsapp: 'https://chat.whatsapp.com/L6PkgDzsuBx8stPaAasEsU',
   },
   
   // ==========================================
@@ -206,9 +209,9 @@ export const SITE = {
   disclaimers: {
     rates: 'Rates are approximate and subject to change without notice. Actual rates may vary based on credit score, loan amount, and other factors.',
     calculator: 'This calculator is for informational purposes only and does not constitute a loan offer or commitment.',
-    nmls: 'NMLS #123456',
-    equalHousing: 'Equal Housing Lender',
-    license: 'Licensed in all 50 states'
+    nmls: 'NMLS #2740217',
+    ensureHomeLoans: 'Ensure Home Loans',
+    license: 'Licensed in Pennsylvania'
   },
   
   // ==========================================
@@ -218,7 +221,7 @@ export const SITE = {
     weekdays: 'Monday - Friday: 9:00 AM - 6:00 PM',
     saturday: 'Saturday: 10:00 AM - 4:00 PM',
     sunday: 'Sunday: Closed',
-    timezone: 'Pacific Time (PT)'
+    timezone: 'Easter Daylight Time (EDT)'
   },
   
   // ==========================================
@@ -246,10 +249,10 @@ export const SITE = {
   // SEO / META DATA
   // ==========================================
   seo: {
-    title: 'LendPro - Mortgages Made Fast & Easy',
+    title: 'Sridhar Anchoori - Sr. Loan Officer | Mortgages Made Fast & Easy',
     description: 'Get fast mortgage approvals with low rates and no-hassle quotes. First-time buyers, FHA loans, refinancing, and VA loans available.',
     keywords: 'mortgage, home loan, refinancing, FHA loan, VA loan, first-time home buyer, mortgage calculator',
-    author: 'LendPro',
+    author: 'Sridhar Anchoori',
     ogImage: '/images/og-image.jpg'
   },
   
@@ -262,7 +265,7 @@ export const SITE = {
       name: 'John Smith',
       location: 'Sacramento, CA',
       rating: 5,
-      text: 'The team at LendPro made buying my first home incredibly easy. They explained everything clearly and got me a great rate!',
+      text: 'The team at Bright Right Mortgages made buying my first home incredibly easy. They explained everything clearly and got me a great rate!',
       date: '2024-09-15'
     },
     {

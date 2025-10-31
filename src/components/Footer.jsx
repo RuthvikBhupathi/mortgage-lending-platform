@@ -6,7 +6,9 @@ export default function Footer() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           <div>
-            <h4 className="font-bold mb-4 text-lg">{SITE.name}</h4>
+            <h4 className="font-bold mb-1 text-lg">{SITE.name}</h4>
+            <p className="text-gray-400">{SITE.designation}</p>
+            <p className="text-gray-400">{SITE.disclaimers.nmls}</p>
             <p className="text-gray-400">{SITE.tagline}</p>
           </div>
           <div>

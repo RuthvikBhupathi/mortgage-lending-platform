@@ -45,7 +45,7 @@ export default function Header({ onCalculatorClick, onHomeClick, onNavigate, act
             onClick={() => handleNavigation('home')}
             className="text-2xl font-bold text-blue-600 cursor-pointer hover:text-blue-700 transition-colors"
           >
-            LendPro
+            Bright Right Mortgages
           </div>
 
           {/* Desktop Navigation */}
