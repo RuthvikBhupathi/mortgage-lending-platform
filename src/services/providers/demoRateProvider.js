@@ -1,4 +1,5 @@
 export const fetchDemoRate = async () => {
+  console.log('Using demo mortgage rate');
   return new Promise((resolve) => {
     setTimeout(() => {
       resolve({

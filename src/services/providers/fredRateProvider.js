@@ -1,7 +1,7 @@
 // src/services/providers/fredRateProvider.js
 import axios from 'axios';
 
-export async function getFredRate() {
+export async function fetchFredRate() {
   try {
     console.log('Fetching mortgage rate from API endpoint...');
     
@@ -35,4 +35,4 @@ export async function getFredRate() {
   }
 }
 
-export default getFredRate;
+export default fetchFredRate;
