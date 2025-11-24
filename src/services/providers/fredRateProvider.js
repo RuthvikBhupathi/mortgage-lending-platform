@@ -1,73 +1,38 @@
 // src/services/providers/fredRateProvider.js
 import axios from 'axios';
 
-const FRED_API_KEY = import.meta.env.VITE_FRED_API_KEY;
-const FRED_SERIES_ID = import.meta.env.VITE_FRED_SERIES_ID || 'MORTGAGE30US';
-
-// Use proxy in development, direct URL in production
-const isDevelopment = import.meta.env.DEV;
-const FRED_API_URL = isDevelopment 
-  ? '/api/fred/fred/series/observations'  // Proxy route
-  : 'https://api.stlouisfed.org/fred/series/observations'; // Direct for production
-
-export async function fetchFredRate() {
-  console.log('🔍 Fetching FRED rate...');
-  console.log('Environment:', isDevelopment ? 'Development (using proxy)' : 'Production (direct)');
-  console.log('API URL:', FRED_API_URL);
-  
-  if (!FRED_API_KEY) {
-    console.error('❌ No FRED API key found in environment variables');
-    throw new Error('FRED API key not configured');
-  }
-
+export async function getFredRate() {
   try {
-    const params = {
-      series_id: FRED_SERIES_ID,
-      api_key: FRED_API_KEY,
-      file_type: 'json',
-      sort_order: 'desc',
-      limit: 1
-    };
-
-    console.log('📡 Making request with params:', { 
-      ...params, 
-      api_key: '***' + FRED_API_KEY.slice(-4) 
-    });
-
-    const response = await axios.get(FRED_API_URL, { 
-      params,
-      timeout: 10000
-    });
-
-    console.log('✅ Response received:', response.data);
-
-    if (!response.data?.observations?.length) {
-      throw new Error('No rate data in response');
+    console.log('Fetching mortgage rate from API endpoint...');
+    
+    // Use the Vercel serverless function endpoint
+    // In production, this will be your domain
+    // In development, this will be localhost
+    const apiUrl = '/api/mortgage-rate';
+    
+    const response = await axios.get(apiUrl);
+    
+    if (response.data && response.data.rate) {
+      console.log('Mortgage rate fetched successfully:', {
+        rate: response.data.rate,
+        source: response.data.source,
+        date: response.data.date
+      });
+      
+      return {
+        rate: response.data.rate,
+        source: response.data.source || 'fred',
+        timestamp: new Date(response.data.timestamp || new Date())
+      };
     }
-
-    const latestObservation = response.data.observations[0];
-    const rate = parseFloat(latestObservation.value);
-
-    console.log('✅ Successfully parsed rate:', {
-      rate,
-      date: latestObservation.date,
-      source: 'FRED API'
-    });
-
-    return {
-      rate,
-      source: 'fred',
-      timestamp: new Date()
-    };
-
+    
+    throw new Error('Invalid response from API');
   } catch (error) {
-    console.error('❌ FRED API Error:', {
-      message: error.message,
-      status: error.response?.status,
-      statusText: error.response?.statusText,
-      data: error.response?.data,
-      code: error.code
-    });
+    console.error('Error fetching mortgage rate:', error);
+    
+    // If the API call fails, throw the error to trigger fallback
     throw error;
   }
 }
+
+export default getFredRate;
